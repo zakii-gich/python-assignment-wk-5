@@ -1,0 +1,50 @@
+# Simple Class Example
+class Car:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+    
+    def start(self):
+        print(f"{self.brand} {self.model} is starting!")
+    
+    def move(self):
+        print("Car is driving")
+
+# Inheritance
+class ElectricCar(Car):
+    def __init__(self, brand, model, battery):
+        super().__init__(brand, model)
+        self.battery = battery
+    
+    def charge(self):
+        print(f"Charging {self.brand} {self.model}")
+
+# Polymorphism - Different move() methods
+class Plane:
+    def __init__(self, name):
+        self.name = name
+    
+    def move(self):
+        print("Plane is flying")
+
+class Boat:
+    def __init__(self, name):
+        self.name = name
+    
+    def move(self):
+        print("Boat is sailing")
+
+# Create objects
+car = Car("Toyota", "Camry")
+electric_car = ElectricCar("Tesla", "Model 3", "75kWh")
+plane = Plane("Boeing 747")
+boat = Boat("Yacht")
+
+# Use methods
+car.start()
+electric_car.charge()
+
+# Polymorphism in action
+vehicles = [car, plane, boat]
+for vehicle in vehicles:
+    vehicle.move()  # Same method, different behavior
